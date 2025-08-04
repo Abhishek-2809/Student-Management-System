@@ -143,6 +143,22 @@ function search(){
     }
   }
 }
+// Supplemental: live filter by email only (separate input)
+document.getElementById('emailSearch').addEventListener('input', function () {
+  const query = this.value.toLowerCase();
+  const rows = document.querySelectorAll('#tbody tr');
+  rows.forEach(row => {
+    const emailCell = row.getElementsByTagName('td')[2]; // email is third column (0-based: 0=ID,1=name,2=email)
+    if (!emailCell) return;
+    const email = emailCell.textContent.toLowerCase();
+    if (email.includes(query)) {
+      row.style.display = '';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+});
+
 
 
 function edit(id) {
